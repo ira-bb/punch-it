@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PUNCH IT! — Fitness Boss Fights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ SETUP SCREEN ============ -->
+  <section id="screen-setup" class="screen active">
+    <h1 class="title">🥊 PUNCH IT!</h1>
+    <p class="subtitle">Upload something you want to punch. Then actually punch it.</p>
+
+    <div class="setup-grid">
+      <div class="setup-card">
+        <h2>1. Pick your victim</h2>
+        <label class="upload-zone" id="upload-zone">
+          <img id="photo-preview" alt="" hidden />
+          <span id="upload-hint">📷 Tap to upload a photo<br /><small>your alarm clock, Mondays, anyone…</small></span>
+          <input type="file" id="photo-input" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <div class="setup-card">
+        <h2>2. Pick your level</h2>
+        <div class="level-grid" id="level-grid"></div>
+      </div>
+    </div>
+
+    <button id="btn-start" class="btn-big" disabled>UPLOAD A PHOTO TO FIGHT</button>
+    <button id="btn-practice" class="btn-small" style="margin-top:14px">🎯 Practice &amp; calibrate detection</button>
+    <p class="hint">
+      Stand back so the camera can see your hands <em>and</em> feet.<br />
+      No camera? Keys: <kbd>A</kbd>/<kbd>S</kbd> = left/right punch, <kbd>Z</kbd>/<kbd>X</kbd> = left/right kick.
+    </p>
+    <p class="hint" id="model-status">Loading AI pose model…</p>
+  </section>
+
+  <!-- ============ PRACTICE / CALIBRATE SCREEN ============ -->
+  <section id="screen-practice" class="screen">
+    <h2 class="title" style="font-size:1.8rem">🎯 Practice &amp; Calibrate</h2>
+    <p class="subtitle">Throw each strike. The bars show what the detector senses — a strike registers when a bar fills past the line. Adjust sensitivity until all four feel right.</p>
+
+    <div class="practice-wrap">
+      <div class="practice-cam">
+        <video id="cam2" autoplay playsinline muted></video>
+        <canvas id="cam2-overlay"></canvas>
+        <div class="practice-flash" id="practice-flash"></div>
+      </div>
+
+      <div class="practice-meters" id="practice-meters">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <div class="sensitivity-row">
+      <span>Harder to trigger</span>
+      <input type="range" id="sensitivity" min="0.5" max="1.6" step="0.05" value="1.0" />
+      <span>Easier to trigger</span>
+    </div>
+    <div class="practice-counts" id="practice-counts"></div>
+    <p class="track-status" id="practice-track">📡 starting camera…</p>
+    <button id="btn-practice-done" class="btn-big">DONE — BACK TO MENU</button>
+  </section>
+
+  <!-- ============ FIGHT SCREEN ============ -->
+  <section id="screen-fight" class="screen">
+    <header class="fight-hud">
+      <div class="hud-left">
+        <div class="boss-name" id="hud-level">Level 1</div>
+        <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
+      </div>
+      <div class="hud-timer" id="hud-timer">0:00</div>
+      <div class="hud-right">
+        <div class="combo" id="hud-combo"></div>
+        <div class="score" id="hud-score">0 hits</div>
+      </div>
+    </header>
+
+    <div class="arena">
+      <div class="flight-area" id="flight-area">
+        <span class="cloud cloud1">☁️</span>
+        <span class="cloud cloud2">☁️</span>
+        <span class="cloud cloud3">☁️</span>
+
+        <div class="boss-bird" id="boss-wrap">
+          <div class="boss-disc">
+            <img id="boss-img" alt="The boss" />
+            <div class="boss-damage-overlay" id="boss-damage"></div>
+            <div class="stickers" id="stickers"></div>
+          </div>
+          <span class="wing wing-l">🪽</span>
+          <span class="wing wing-r">🪽</span>
+        </div>
+
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+      </div>
+      <div class="cue-banner" id="cue-banner">GET READY…</div>
+      <button id="btn-ready" class="btn-small" hidden>✅ I'm ready — start now</button>
+    </div>
+
+    <footer class="fight-footer">
+      <div class="cam-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <canvas id="cam-overlay"></canvas>
+      </div>
+      <div class="track-status" id="track-status">📡 starting camera…</div>
+      <button id="btn-quit" class="btn-small">Quit</button>
+    </footer>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section id="screen-result" class="screen">
+    <h1 id="result-title">K.O.!</h1>
+    <div class="result-boss" id="result-boss"></div>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="result-buttons">
+      <button id="btn-next" class="btn-big">NEXT LEVEL ➜</button>
+      <button id="btn-retry" class="btn-big alt">REMATCH</button>
+      <button id="btn-menu" class="btn-small">Back to menu</button>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
